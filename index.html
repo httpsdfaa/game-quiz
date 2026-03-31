@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senac Game Quiz - UC3 Final</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+
+    <div id="screen-login" class="screen active">
+        <img src="https://assets.b9.com.br/wp-content/uploads/2012/08/023.jpg" class="logo-senac" alt="Logo Senac">
+        <h2 style="color: var(--senac-blue); margin: 0 0 15px 0;">Master Quiz - UC3</h2>
+        
+        <input type="text" id="input-nome" placeholder="Digite seu nome...">
+        
+        <div style="background: #f9f9f9; padding: 10px; border-radius: 10px; margin-bottom: 10px;">
+            <p style="font-weight: bold; margin: 0 0 5px 0; font-size: 14px;">Envie sua foto</p>
+            <input type="file" id="input-foto" accept="image/*">
+            
+            <p style="font-weight: bold; margin: 10px 0 5px 0; font-size: 14px;">Ou escolha um Avatar</p>
+            <div class="char-select">
+                <div class="char-option" data-url="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+                    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+                </div>
+                <div class="char-option" data-url="https://cdn-icons-png.flaticon.com/512/616/616430.png">
+                    <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png">
+                </div>
+                <div class="char-option" data-url="https://cdn-icons-png.flaticon.com/512/616/616412.png">
+                    <img src="https://cdn-icons-png.flaticon.com/512/616/616412.png">
+                </div>
+            </div>
+        </div>
+
+        <button onclick="iniciarJogo()">ENTRAR NO JOGO</button>
+    </div>
+
+    <div id="screen-quiz" class="screen">
+        <div class="header-stats">
+            <span id="display-nome" style="font-weight:bold; color: var(--senac-blue)"></span>
+            <span style="color: var(--senac-orange)">⭐ Pts: <b id="display-pts">0</b></span>
+        </div>
+        <div id="avatar-preview"></div>
+        <div id="question-area">
+            <h3 id="question-text" style="min-height: 50px;"></h3>
+            <div id="answer-options"></div>
+        </div>
+    </div>
+
+    <div id="screen-result" class="screen">
+        <h2 style="margin: 0;">🏆 Ranking Geral</h2>
+        <p id="feedback-final" style="margin: 5px 0; font-weight: bold;"></p>
+        
+        <div class="ranking-box">
+            <table class="ranking-table">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Jogador</th>
+                        <th>Pontos</th>
+                    </tr>
+                </thead>
+                <tbody id="ranking-body"></tbody>
+            </table>
+        </div>
+
+        <button onclick="novoJogador()">JOGAR NOVAMENTE</button>
+        <p style="font-size:10px; color:#ccc; margin-top:10px; cursor:pointer;" onclick="limparRanking()">Resetar Banco de Dados</p>
+    </div>
+
+    <footer class="developer-signature">
+        Por Deivison Fernandes <sup>&reg;</sup>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
